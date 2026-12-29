@@ -6,3 +6,5 @@ apps/laravel-octane/.env
 apps/dotnet/bin/
 apps/dotnet/obj/
 apps/laravel-rust/.env
+__pycache__/
+*.pyc
