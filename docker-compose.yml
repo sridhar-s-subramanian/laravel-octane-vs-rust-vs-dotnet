@@ -1,0 +1,108 @@
+# Each app gets the same box: 1 pinned CPU core and 2 GiB of memory.
+# Postgres and Redis share two other cores, and k6 gets the last core,
+# so the load generator never steals CPU from the app under test.
+name: laravel-bench
+
+x-app: &app
+  cpuset: "0"
+  mem_limit: 2g
+  networks: [bench]
+  ports: ["18000:8000"]
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_started }
+  environment: &app-env
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_URL: http://app:8000
+    APP_KEY: ${APP_KEY:?set APP_KEY in .env, see README}
+    LOG_LEVEL: warning
+    LOG_CHANNEL: stderr
+    CACHE_STORE: redis
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    cpuset: "1,2"
+    mem_limit: 4g
+    networks: [bench]
+    environment:
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: postgres
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=512MB", "-c", "synchronous_commit=on"]
+    volumes:
+      - ./shared/db:/bench-db:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    cpuset: "1,2"
+    mem_limit: 512m
+    networks: [bench]
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  octane:
+    <<: *app
+    profiles: [octane]
+    image: bench/laravel-octane
+    build: ./apps/laravel-octane
+    container_name: app-octane
+    hostname: app
+    networks: { bench: { aliases: [app] } }
+    environment:
+      <<: *app-env
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_DATABASE: bench
+      DB_USERNAME: postgres
+      DB_PASSWORD: secret
+      REDIS_CLIENT: phpredis
+      REDIS_HOST: redis
+      SESSION_DRIVER: array
+      OCTANE_WORKERS: ${OCTANE_WORKERS:-2}
+
+  rust:
+    <<: *app
+    profiles: [rust]
+    image: bench/laravel-rust
+    build: ./apps/laravel-rust
+    container_name: app-rust
+    hostname: app
+    networks: { bench: { aliases: [app] } }
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgres://postgres:secret@postgres:5432/bench
+      DB_MAX_CONNECTIONS: 20
+      REDIS_URL: redis://redis:6379
+
+  dotnet:
+    <<: *app
+    profiles: [dotnet]
+    image: bench/dotnet
+    build: ./apps/dotnet
+    container_name: app-dotnet
+    hostname: app
+    networks: { bench: { aliases: [app] } }
+    environment:
+      <<: *app-env
+      ConnectionStrings__Default: Host=postgres;Database=bench;Username=postgres;Password=secret;Maximum Pool Size=20
+      ConnectionStrings__Redis: redis:6379
+      DOTNET_gcServer: ${DOTNET_GCSERVER:-1}
+      DOTNET_gcConcurrent: ${DOTNET_GCCONCURRENT:-1}
+      DOTNET_TieredCompilation: ${DOTNET_TC:-1}
+
+  k6:
+    profiles: [tools]
+    image: grafana/k6:latest
+    cpuset: "3"
+    networks: [bench]
+    volumes:
+      - ./k6:/scripts:ro
+      - ./results:/results
+
+networks:
+  bench:
+    name: laravel-bench

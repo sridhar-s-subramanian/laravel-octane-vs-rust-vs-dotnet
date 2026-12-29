@@ -1,0 +1,8 @@
+.env
+results/raw/*.log
+apps/laravel-rust/target/
+apps/laravel-octane/vendor/
+apps/laravel-octane/.env
+apps/dotnet/bin/
+apps/dotnet/obj/
+apps/laravel-rust/.env

@@ -1,0 +1,182 @@
+{
+  "octane": {
+    "throughput": {
+      "rps": 359.85,
+      "warmup_rps": 358.09,
+      "p50": 175.02,
+      "p95": 213.03,
+      "p99": 236.19,
+      "failed": 0,
+      "checks": 1,
+      "peak_mb": 155.6,
+      "avg_mb": 148.9,
+      "cpu_cores": 0.92,
+      "endpoints_p50": {
+        "slots": 173.49,
+        "venue": 171.91,
+        "my_bookings": 179.51,
+        "create_booking": 178.85
+      },
+      "runs": 3
+    },
+    "latency": {
+      "rps": 100.02,
+      "warmup_rps": 100.01,
+      "p50": 3.92,
+      "p95": 9.55,
+      "p99": 14.37,
+      "failed": 0,
+      "checks": 1,
+      "peak_mb": 152.6,
+      "avg_mb": 143.2,
+      "cpu_cores": 0.37,
+      "endpoints_p50": {
+        "slots": 3.74,
+        "venue": 2.18,
+        "my_bookings": 7.63,
+        "create_booking": 7.19
+      },
+      "runs": 3
+    },
+    "coldstart_ms": 1586.5,
+    "idle_mb": 102.8,
+    "throughput_runs_rps": [
+      349,
+      360,
+      378
+    ],
+    "warmup_runs_rps": [
+      363,
+      358,
+      357
+    ],
+    "warmup_s": 90.0,
+    "steady": {
+      "cpu_cores": 0.38,
+      "avg_mb": 153.7,
+      "peak_mb": 158.0,
+      "runs": 3
+    },
+    "image_mb": 954
+  },
+  "rust": {
+    "throughput": {
+      "rps": 5349.4,
+      "warmup_rps": 4935.62,
+      "p50": 7.78,
+      "p95": 26.73,
+      "p99": 37.17,
+      "failed": 0,
+      "checks": 1,
+      "peak_mb": 13.2,
+      "avg_mb": 12.2,
+      "cpu_cores": 0.95,
+      "endpoints_p50": {
+        "slots": 6.94,
+        "venue": 3.89,
+        "my_bookings": 22.26,
+        "create_booking": 18.32
+      },
+      "runs": 3
+    },
+    "latency": {
+      "rps": 100.02,
+      "warmup_rps": 100.01,
+      "p50": 1.14,
+      "p95": 3.6,
+      "p99": 4.77,
+      "failed": 0,
+      "checks": 1,
+      "peak_mb": 14.3,
+      "avg_mb": 11.9,
+      "cpu_cores": 0.06,
+      "endpoints_p50": {
+        "slots": 1.04,
+        "venue": 0.82,
+        "my_bookings": 2.3,
+        "create_booking": 3.27
+      },
+      "runs": 3
+    },
+    "coldstart_ms": 194.5,
+    "idle_mb": 6.2,
+    "throughput_runs_rps": [
+      5349,
+      5256,
+      5490
+    ],
+    "warmup_runs_rps": [
+      4828,
+      5443,
+      4936
+    ],
+    "warmup_s": 90.0,
+    "steady": {
+      "cpu_cores": 0.06,
+      "avg_mb": 14.2,
+      "peak_mb": 14.3,
+      "runs": 3
+    },
+    "image_mb": 165
+  },
+  "dotnet": {
+    "throughput": {
+      "rps": 2919.03,
+      "warmup_rps": 1838.37,
+      "p50": 16.45,
+      "p95": 44.9,
+      "p99": 57.11,
+      "failed": 0,
+      "checks": 1,
+      "peak_mb": 220.4,
+      "avg_mb": 209.9,
+      "cpu_cores": 0.98,
+      "endpoints_p50": {
+        "slots": 14.84,
+        "venue": 9.13,
+        "my_bookings": 35.72,
+        "create_booking": 33.59
+      },
+      "runs": 3
+    },
+    "latency": {
+      "rps": 100.02,
+      "warmup_rps": 100.01,
+      "p50": 1.46,
+      "p95": 5.48,
+      "p99": 6.84,
+      "failed": 0,
+      "checks": 1,
+      "peak_mb": 217.6,
+      "avg_mb": 201.7,
+      "cpu_cores": 0.2,
+      "endpoints_p50": {
+        "slots": 1.37,
+        "venue": 0.82,
+        "my_bookings": 3.56,
+        "create_booking": 5.06
+      },
+      "runs": 3
+    },
+    "coldstart_ms": 724.0,
+    "idle_mb": 25.6,
+    "throughput_runs_rps": [
+      2919,
+      2978,
+      2485
+    ],
+    "warmup_runs_rps": [
+      1805,
+      2168,
+      1838
+    ],
+    "warmup_s": 180.0,
+    "steady": {
+      "cpu_cores": 0.15,
+      "avg_mb": 217.7,
+      "peak_mb": 217.8,
+      "runs": 3
+    },
+    "image_mb": 353
+  }
+}
